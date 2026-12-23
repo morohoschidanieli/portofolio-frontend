@@ -1,6 +1,5 @@
 import Console from "../Terminal/Terminal";
 import AboutLayout from "../Layouts/AboutLayout";
-import PageHeading from "../PageHeading/PageHeading";
 
 const AboutMe = () => {
   const windowData = [
@@ -172,7 +171,6 @@ const AboutMe = () => {
 
   return (
     <AboutLayout>
-      <PageHeading>About me</PageHeading>
       {windowData.map((data, index) => (
         <Console windowData={data} key={index}></Console>
       ))}
