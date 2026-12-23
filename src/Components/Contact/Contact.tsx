@@ -1,14 +1,20 @@
 import styled from "styled-components";
 import { faCommentDots } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import { motion } from "framer-motion";
 import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
 import { useClickOutside } from "../../hooks/useClickOutside";
 import { useEscapeKey } from "../../hooks/useEscapeKey";
 import { useTouchMoveOutside } from "../../hooks/useTouchMoveOutside";
 
-const ContactLayout = styled.div(
+const ContactLayout = styled.section(
   ({ theme }) => ` 
     position:fixed;
     height:auto;
@@ -26,21 +32,18 @@ const ContactLayout = styled.div(
   }`
 );
 
-const ContactWrapper = styled.div(
-  ({ theme }) => `
+const ContactWrapper = styled.div`
     position:relative;
     display:flex;
     flex-direction:column;
     height:100%;
     width:100%;
-    `
-);
+`;
 
-const ContactButtonWrapper = styled.div(
-  ({ theme }) => `
+const ContactButtonWrapper = styled.div`
     display:flex;
-    justify-content:end`
-);
+    justify-content:end
+`;
 
 const ContactButton = styled.button(
   ({ theme }) => `
@@ -59,12 +62,10 @@ const ContactButton = styled.button(
 `
 );
 
-const ContactButtonIcon = styled(FontAwesomeIcon)(
-  ({ theme }) => `
+const ContactButtonIcon = styled(FontAwesomeIcon)`
   color:white;
   font-size:24px
-`
-);
+`;
 
 const ContactForm = styled.div(
   ({ theme }) => `
@@ -89,11 +90,10 @@ const ContactFormTitle = styled.div(
 `
 );
 
-const Label = styled.label(
-  ({ theme }) => `
+const Label = styled.label`
   width:100%;
-  margin:10px 0px;`
-);
+  margin:10px 0px;
+`;
 
 const Input = styled.input(
   ({ theme }) => `
@@ -119,11 +119,10 @@ const TextArea = styled.textarea(
   border-radius: 0.5rem;`
 );
 
-const FormControl = styled.div(
-  ({ theme }) => `
+const FormControl = styled.div`
   text-align:left;
-  margin:14px 0px;`
-);
+  margin:14px 0px;
+`;
 
 const SubmitButton = styled.button(
   ({ theme }) => `
@@ -138,43 +137,44 @@ const SubmitButton = styled.button(
   font-size:16px;`
 );
 
-const ErrorMessage = styled.div(
-  ({ theme }) => `
+const ErrorMessage = styled.div`
   font-size:14px;
-  color:#ff8a8a;`
-);
+  color:#ff8a8a;
+`;
 
-const SuccessMessageRequest = styled.div(
-  ({ theme }) => `
+const SuccessMessageRequest = styled.div`
   width: 100%;
   margin:6px 0;
-  `
-);
+`;
 
-const ErrorMessageRequest = styled.div(
-  ({ theme }) => `
+const ErrorMessageRequest = styled.div`
   width: 100%;
   margin:6px 0;
   color:#ff8a8a;
-  `
-);
+`;
 
-const initialFormData = {
+type FormFieldName = "name" | "email" | "content";
+
+type FormField = {
+  value: string;
+  isValid?: boolean;
+  regex: RegExp;
+  errorMessage: string;
+};
+
+const initialFormData: Record<FormFieldName, FormField> = {
   name: {
     value: "",
-    isValid: undefined,
     regex: new RegExp("([A-ZÀ-ÿ][-,a-z. ']+[ ]*)+"),
     errorMessage: "Name is required",
   },
   email: {
     value: "",
-    isValid: undefined,
     regex: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
     errorMessage: "Please enter a valid email address",
   },
   content: {
     value: "",
-    isValid: undefined,
     regex: /\S/,
     errorMessage: "Message is required",
   },
@@ -189,9 +189,9 @@ const Contact = () => {
     type: "success",
   });
   const [formData, setFormData] = useState(initialFormData);
-  const clickRef = useRef();
-  const nameInputRef = useRef(null);
-  const contactButtonRef = useRef(null);
+  const clickRef = useRef<HTMLElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const contactButtonRef = useRef<HTMLButtonElement>(null);
   useClickOutside(clickRef, () => hideContactForm());
   useTouchMoveOutside(clickRef, () => hideContactForm());
   useEscapeKey(showContactForm, () => {
@@ -211,12 +211,12 @@ const Contact = () => {
     setShowContactForm(false);
   };
 
-  const submitFormHandler = async (e) => {
+  const submitFormHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     try {
       const response = await fetch(
-        import.meta.env.REACT_APP_CONTACT_SERVER_LINK,
+        import.meta.env.REACT_APP_CONTACT_SERVER_LINK ?? "",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -249,18 +249,20 @@ const Contact = () => {
     }
   };
 
-  const onChangeInputHandler = (e) => {
-    setFormData((prevData) => {
-      return {
-        ...prevData,
-        [e.target.name]: {
-          value: e.target.value,
-          isValid: prevData[e.target.name].regex.test(e.target.value),
-          regex: prevData[e.target.name].regex,
-          errorMessage: prevData[e.target.name].errorMessage,
-        },
-      };
-    });
+  const onChangeInputHandler = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { value } = e.target;
+    const name = e.target.name as FormFieldName;
+
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: {
+        ...prevData[name],
+        value,
+        isValid: prevData[name].regex.test(value),
+      },
+    }));
   };
 
   const variants = {
@@ -269,7 +271,7 @@ const Contact = () => {
   };
 
   return (
-    <ContactLayout ref={clickRef} as="section" aria-label="Contact">
+    <ContactLayout ref={clickRef} aria-label="Contact">
       <ContactWrapper>
         {showContactForm && (
           <motion.div

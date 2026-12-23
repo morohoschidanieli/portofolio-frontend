@@ -2,8 +2,9 @@ import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import H2 from "../Headings/H2";
 import TechnologyList from "./TechnologyList";
+import type { Project } from "../../types";
 
-const Card = styled.article(
+const Card = styled.article<{ $isFeatured?: boolean }>(
   ({ theme, $isFeatured }) => `
   display: flex;
   flex-direction: column;
@@ -27,7 +28,7 @@ const Card = styled.article(
 `
 );
 
-const ProjectImage = styled.img(
+const ProjectImage = styled.img<{ $isFeatured?: boolean }>(
   ({ $isFeatured }) => `
   display: block;
   width: 100%;
@@ -89,7 +90,7 @@ const ProjectLink = styled.a(
 `
 );
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project }: { project: Project }) => {
   return (
     <Card $isFeatured={project.isFeatured}>
       <ProjectImage

@@ -1,3 +1,4 @@
+import type { PropsWithChildren } from "react";
 import styled from "styled-components";
 
 const Layout = styled.main(
@@ -10,7 +11,7 @@ const Layout = styled.main(
 `
 );
 
-const ExperienceLayout = (props) => {
+const ExperienceLayout = (props: PropsWithChildren) => {
   return <Layout>{props.children}</Layout>;
 };
 

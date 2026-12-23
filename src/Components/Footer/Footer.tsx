@@ -13,7 +13,7 @@ const CurrentYearContainer = styled.div`
 `;
 
 const Footer = () => {
-  const [viewsCounter, setViewsCounter] = useState("");
+  const [viewsCounter, setViewsCounter] = useState<number | null>(null);
 
   useEffect(() => {
     const viewsServerLink = import.meta.env.REACT_APP_VIEWS_SERVER_LINK;

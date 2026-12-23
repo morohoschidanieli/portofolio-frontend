@@ -1,4 +1,9 @@
-const LogoSVG = (props) => {
+type LogoSVGProps = {
+  color: string;
+  width: string;
+};
+
+const LogoSVG = (props: LogoSVGProps) => {
   return (
     <svg
       aria-hidden="true"

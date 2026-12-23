@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { imagetools } from "vite-imagetools";
 import packageJson from "./package.json" with { type: "json" };
@@ -8,7 +8,7 @@ const isDevelop = process.env.IS_DEVELOP === "true";
 
 // Adds the version from package.json to the page: <html data-version="1.2.0">
 // The develop version also gets a DEV badge and stays out of search engines
-const htmlDetails = () => ({
+const htmlDetails = (): Plugin => ({
   name: "html-details",
   transformIndexHtml: (html) => {
     const environment = isDevelop ? ' data-environment="develop"' : "";

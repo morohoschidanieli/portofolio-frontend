@@ -18,14 +18,19 @@
   },
   "scripts": {
     "start": "vite --open",
-    "build": "vite build",
+    "typecheck": "tsc",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "gh-pages": "^6.3.0",
+    "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vite-imagetools": "^12.0.2"
   },

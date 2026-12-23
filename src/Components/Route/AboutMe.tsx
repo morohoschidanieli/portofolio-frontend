@@ -1,9 +1,10 @@
 import Console from "../Terminal/Terminal";
 import AboutLayout from "../Layouts/AboutLayout";
 import PageHeading from "../PageHeading/PageHeading";
+import type { TerminalWindow } from "../../types";
 
 const AboutMe = () => {
-  const windowData = [
+  const windowData: TerminalWindow[] = [
     {
       title: "about me",
       data: [
@@ -22,7 +23,6 @@ const AboutMe = () => {
           ],
           commandType: "inline",
           isMain: true,
-          useColumns: false,
         },
       ],
     },

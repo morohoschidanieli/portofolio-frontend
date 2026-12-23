@@ -1,4 +1,4 @@
-import NavbarElement from "./NavbarElement";
+import NavbarElement, { type NavbarLink } from "./NavbarElement";
 import NavbarLayout from "../Layouts/NavbarLayout";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
@@ -34,7 +34,7 @@ const NavbarComponent = styled.nav(
   }`
 );
 
-const NavbarLinks = [
+const NavbarLinks: NavbarLink[] = [
   {
     title: "home",
     path: "/",
@@ -48,7 +48,6 @@ const NavbarLinks = [
     order: { desktop: "2", mobile: "2" },
   },
   {
-    imageUrl: "da",
     path: "/",
     type: "logo",
     order: { desktop: "3", mobile: "5" },
@@ -69,7 +68,7 @@ const NavbarLinks = [
 
 const Navbar = () => {
   const [showNavbar, setShowNavbar] = useState(false);
-  const openButtonRef = useRef(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
 
   const toggleNavbar = () => {
     setShowNavbar(!showNavbar);

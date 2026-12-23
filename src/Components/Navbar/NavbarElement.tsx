@@ -1,10 +1,20 @@
-import styled from "styled-components";
+import styled, { useTheme } from "styled-components";
 import { NavLink } from "react-router-dom";
 import LogoSVG from "../utils/logo/LogoSVG";
-import { useContext } from "react";
-import { ThemeContext } from "styled-components";
 
-const NavbarElementItem = styled.li(
+export type NavbarLink = {
+  title?: string;
+  path: string;
+  type: "link" | "logo";
+  order: { desktop: string; mobile: string };
+};
+
+type NavbarElementProps = {
+  navbarLink: NavbarLink;
+  clickHandler: () => void;
+};
+
+const NavbarElementItem = styled.li<{ $order: NavbarLink["order"] }>(
   ({ theme, $order }) => `
   order:${$order.desktop};
   text-transform: lowercase;
@@ -52,8 +62,8 @@ const NavbarElementLogo = styled(NavLink)(
 `
 );
 
-const NavbarElement = (props) => {
-  const themeContext = useContext(ThemeContext);
+const NavbarElement = (props: NavbarElementProps) => {
+  const themeContext = useTheme();
 
   const hideNavbar = () => {
     props.clickHandler();

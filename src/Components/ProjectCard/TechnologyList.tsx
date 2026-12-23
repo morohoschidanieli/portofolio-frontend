@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import type { Technology } from "../../types";
 
 const List = styled.ul`
   display: flex;
@@ -29,7 +30,7 @@ const Icon = styled.svg`
   fill: currentColor;
 `;
 
-const TechnologyList = ({ technologies }) => {
+const TechnologyList = ({ technologies }: { technologies: Technology[] }) => {
   return (
     <List aria-label="Technologies">
       {technologies.map(({ name, icon }) => (

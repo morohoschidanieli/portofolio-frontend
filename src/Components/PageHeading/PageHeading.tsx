@@ -14,7 +14,7 @@ const HiddenHeading = styled.h1`
 `;
 
 // Sets the browser tab title and gives screen readers a heading for the page
-const PageHeading = ({ children }) => {
+const PageHeading = ({ children }: { children: string }) => {
   useEffect(() => {
     document.title = `${children} | Daniel-Iosif Morohoschi`;
 

@@ -1,3 +1,4 @@
+import type { PropsWithChildren } from "react";
 import styled from "styled-components";
 
 const H1Component = styled.h1(
@@ -15,7 +16,7 @@ const H1Component = styled.h1(
 `
 );
 
-const H1 = (props) => {
+const H1 = (props: PropsWithChildren) => {
   return <H1Component>{props.children}</H1Component>;
 };
 

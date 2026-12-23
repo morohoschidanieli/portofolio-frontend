@@ -1,9 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type PropsWithChildren } from "react";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
-const NavbarLayoutComponent = styled.ul(
+const NavbarLayoutComponent = styled.ul<{ $showNavbar: boolean }>(
   ({ theme, $showNavbar }) => `
   display: flex;
   justify-content: space-around;
@@ -56,8 +56,13 @@ const CloseNavbar = styled.button(
 `
 );
 
-const NavbarLayout = (props) => {
-  const closeButtonRef = useRef(null);
+type NavbarLayoutProps = PropsWithChildren<{
+  showNavbar: boolean;
+  clickHandler: () => void;
+}>;
+
+const NavbarLayout = (props: NavbarLayoutProps) => {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (props.showNavbar) closeButtonRef.current?.focus();
