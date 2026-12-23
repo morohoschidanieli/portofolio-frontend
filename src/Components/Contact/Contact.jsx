@@ -215,7 +215,6 @@ const Contact = ({ show, onClickOutside }) => {
         }
       );
 
-      // Unlike axios, fetch does not throw on error responses such as 404 or 500
       if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);
       }
