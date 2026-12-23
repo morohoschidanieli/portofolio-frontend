@@ -33,11 +33,31 @@ You can view my portfolio website here: https://morohoschidanieliosif.site/
 
 **Exposed To:** vue, angular, java, javaserver pages, python, ruby on rails
 
-## 🧪 Develop environment
+## ✅ Tests
+
+```bash
+npm test             # runs all tests once
+npm run test:watch   # runs them again after each change
+npm run typecheck    # checks the types
+```
+
+They also run on GitHub for each pull request to `develop` or `master`.
+
+## 🚧 Develop environment
 
 Changes pushed to `develop` are published at https://morohoschidanieliosif.site/dev/, marked with a DEV badge and hidden from search engines. The live website is not affected.
 
 When everything looks right, open a pull request from `develop` to `master`.
+
+## 🖼️ Images
+
+Images are compressed and resized during the build. Add the original file to `src/assets/images` and import it with the widths you need:
+
+```js
+import image from "./assets/images/projects/example.png?w=400;800;1600&format=webp&as=img";
+```
+
+`image` then holds `src`, `srcset`, `w` and `h` for the `<img>` tag.
 
 ## 🚢 Releases
 
