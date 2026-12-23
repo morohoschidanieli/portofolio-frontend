@@ -3,12 +3,17 @@ import NavbarLayout from "../Layouts/NavbarLayout";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 import styled from "styled-components";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useEscapeKey } from "../../hooks/useEscapeKey";
 
-const OpenNavbar = styled(FontAwesomeIcon)(
+const OpenNavbar = styled.button(
   ({ theme }) => `
   display:none;
   position: absolute;
+  padding:0;
+  border:none;
+  background:none;
+  line-height:1;
   color:${theme.fontColor};
   font-size:${theme.navbarIconsSize};
   cursor:pointer;
@@ -64,6 +69,7 @@ const NavbarLinks = [
 
 const Navbar = () => {
   const [showNavbar, setShowNavbar] = useState(false);
+  const openButtonRef = useRef(null);
 
   const toggleNavbar = () => {
     setShowNavbar(!showNavbar);
@@ -73,9 +79,20 @@ const Navbar = () => {
     setShowNavbar(false);
   };
 
+  const closeNavbar = () => {
+    hideNavbar();
+    openButtonRef.current?.focus();
+  };
+
+  useEscapeKey(showNavbar, closeNavbar);
+
   return (
-    <NavbarComponent onTouchMove={hideNavbar} onWheel={hideNavbar}>
-      <NavbarLayout showNavbar={showNavbar} clickHandler={toggleNavbar}>
+    <NavbarComponent
+      aria-label="Main"
+      onTouchMove={hideNavbar}
+      onWheel={hideNavbar}
+    >
+      <NavbarLayout showNavbar={showNavbar} clickHandler={closeNavbar}>
         {NavbarLinks.map((navbarElement, index) => {
           return (
             <NavbarElement
@@ -86,7 +103,16 @@ const Navbar = () => {
           );
         })}
       </NavbarLayout>
-      <OpenNavbar onClick={toggleNavbar} icon={faBars} />
+      <OpenNavbar
+        ref={openButtonRef}
+        type="button"
+        aria-label="Open menu"
+        aria-expanded={showNavbar}
+        aria-controls="main-menu"
+        onClick={toggleNavbar}
+      >
+        <FontAwesomeIcon icon={faBars} />
+      </OpenNavbar>
     </NavbarComponent>
   );
 };

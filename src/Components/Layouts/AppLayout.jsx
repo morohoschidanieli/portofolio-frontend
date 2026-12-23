@@ -37,11 +37,14 @@ const LayoutGrid = styled.div(
   `
 );
 
-const ChangeTheme = styled.div(
+const ChangeTheme = styled.button(
   ({ theme }) => `
   position: absolute;
   right: 0;
   padding: 10px;
+  border: none;
+  background: none;
+  font: inherit;
   cursor: pointer;
   z-index: 111;
 
@@ -57,8 +60,15 @@ const AppLayout = (props) => {
 
   return (
     <BaseLayout>
-      <ChangeTheme title="Change theme" onClick={props.onSelectTheme}>
-        {themeContext.changeThemeIcon}
+      <ChangeTheme
+        type="button"
+        title="Change theme"
+        aria-label={`Switch to ${
+          props.currentTheme === "light" ? "dark" : "light"
+        } theme`}
+        onClick={props.onSelectTheme}
+      >
+        <span aria-hidden="true">{themeContext.changeThemeIcon}</span>
       </ChangeTheme>
       <LayoutGrid>{props.children}</LayoutGrid>
     </BaseLayout>

@@ -1,5 +1,6 @@
 import Console from "../Terminal/Terminal";
 import ExperienceLayout from "../Layouts/ExperienceLayout";
+import PageHeading from "../PageHeading/PageHeading";
 
 const Experience = () => {
   const windowData = [
@@ -79,6 +80,7 @@ const Experience = () => {
 
   return (
     <ExperienceLayout>
+      <PageHeading>Experience</PageHeading>
       {windowData.map((data, index) => (
         <Console windowData={data} key={index}></Console>
       ))}

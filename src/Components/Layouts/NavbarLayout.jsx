@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
@@ -23,18 +24,16 @@ const NavbarLayoutComponent = styled.ul(
     left:0;
     width:100vw;
     z-index:11111;    
-    transition:1s;
+    transition:transform 1s, visibility 0s linear ${$showNavbar ? "0s" : "1s"};
+    visibility:${$showNavbar ? "visible" : "hidden"};
     transform:${$showNavbar ? "none" : "translateY(-100vh)"};
   }
 `
 );
 
-const CloseNavbar = styled(FontAwesomeIcon)(
+const CloseNavbarItem = styled.li(
   ({ theme }) => `
   display:none;
-  color:${theme.fontColor};
-  font-size:${theme.navbarIconsSize};
-  cursor:pointer;
 
   @media screen and (max-width: ${theme.breakpoints.lg})  {
     display:block;
@@ -45,14 +44,41 @@ const CloseNavbar = styled(FontAwesomeIcon)(
   }`
 );
 
+const CloseNavbar = styled.button(
+  ({ theme }) => `
+  padding:0;
+  border:none;
+  background:none;
+  color:${theme.fontColor};
+  font-size:${theme.navbarIconsSize};
+  line-height:1;
+  cursor:pointer;
+`
+);
+
 const NavbarLayout = (props) => {
+  const closeButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (props.showNavbar) closeButtonRef.current?.focus();
+  }, [props.showNavbar]);
+
   const toggleNavbar = () => {
     props.clickHandler();
   };
 
   return (
-    <NavbarLayoutComponent $showNavbar={props.showNavbar}>
-      <CloseNavbar onClick={toggleNavbar} icon={faXmark} />
+    <NavbarLayoutComponent id="main-menu" $showNavbar={props.showNavbar}>
+      <CloseNavbarItem>
+        <CloseNavbar
+          ref={closeButtonRef}
+          type="button"
+          aria-label="Close menu"
+          onClick={toggleNavbar}
+        >
+          <FontAwesomeIcon icon={faXmark} />
+        </CloseNavbar>
+      </CloseNavbarItem>
       {props.children}
     </NavbarLayoutComponent>
   );
