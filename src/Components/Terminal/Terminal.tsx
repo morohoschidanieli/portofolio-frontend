@@ -1,7 +1,6 @@
-import styled from "styled-components";
+import styled, { useTheme } from "styled-components";
 import "./Terminal.css";
-import { useContext } from "react";
-import { ThemeContext } from "styled-components";
+import type { TerminalWindow } from "../../types";
 import macOSDirectoryIcon from "../../assets/images/macos-directory.png?w=72&format=webp";
 
 const Layout = styled.div(
@@ -34,8 +33,7 @@ const Window = styled.div(
     `
 );
 
-const WindowTitle = styled.span(
-  ({ theme }) => `
+const WindowTitle = styled.span`
     display:flex;
     position:absolute;
     justify-content:center;
@@ -44,8 +42,7 @@ const WindowTitle = styled.span(
     right:0;
     margin-left:auto;
     margin-right:auto;
-    `
-);
+`;
 
 const WindowIcon = styled.img(
   ({ theme }) => `
@@ -98,7 +95,7 @@ const ListCommand = styled.div(
       `
 );
 
-const Button = styled.div(
+const Button = styled.div<{ $color: string }>(
   ({ theme, $color }) => `
     height:${theme.console.button.height};
     width:${theme.console.button.height};
@@ -108,8 +105,8 @@ const Button = styled.div(
     `
 );
 
-const Console = (props) => {
-  const themeContext = useContext(ThemeContext);
+const Console = (props: { windowData: TerminalWindow }) => {
+  const themeContext = useTheme();
   const buttonsColor = themeContext.console.button;
 
   return (

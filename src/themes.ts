@@ -90,4 +90,8 @@ const dark = {
   changeThemeIcon: "🌕",
 };
 
+export type ThemeName = "light" | "dark";
+
+export type AppTheme = typeof base & typeof light;
+
 export { base, light, dark };

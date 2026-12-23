@@ -1,3 +1,4 @@
+import type { PropsWithChildren } from "react";
 import styled from "styled-components";
 
 const Layout = styled.main(
@@ -16,7 +17,7 @@ const Layout = styled.main(
 `
 );
 
-const PortfolioLayout = (props) => {
+const PortfolioLayout = (props: PropsWithChildren) => {
   return <Layout>{props.children}</Layout>;
 };
 

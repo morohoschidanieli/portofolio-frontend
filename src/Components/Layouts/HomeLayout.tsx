@@ -1,3 +1,4 @@
+import type { PropsWithChildren } from "react";
 import styled from "styled-components";
 
 const HomeLayoutComponent = styled.main(
@@ -12,7 +13,7 @@ const HomeLayoutComponent = styled.main(
 `
 );
 
-const HomeLayout = (props) => {
+const HomeLayout = (props: PropsWithChildren) => {
   return <HomeLayoutComponent>{props.children}</HomeLayoutComponent>;
 };
 

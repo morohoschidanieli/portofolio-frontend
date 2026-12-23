@@ -1,6 +1,6 @@
 import { ThemeProvider } from "styled-components";
 import AppLayout from "./Components/Layouts/AppLayout";
-import { base, dark, light } from "./themes";
+import { base, dark, light, type ThemeName } from "./themes";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Home from "./Components/Route/Home";
 import AboutMe from "./Components/Route/AboutMe";
@@ -19,10 +19,8 @@ const themesMap = {
 };
 
 const App = () => {
-  const [currentTheme, setCurrentTheme] = useState(
-    localStorage.getItem("theme") === null
-      ? "light"
-      : localStorage.getItem("theme")
+  const [currentTheme, setCurrentTheme] = useState<ThemeName>(
+    localStorage.getItem("theme") === "dark" ? "dark" : "light"
   );
   localStorage.setItem("theme", currentTheme);
 
@@ -31,7 +29,7 @@ const App = () => {
     ...themesMap[currentTheme],
   };
 
-  const selectThemeHandler = (event) => {
+  const selectThemeHandler = () => {
     if (currentTheme === "light") setCurrentTheme("dark");
     else setCurrentTheme("light");
   };

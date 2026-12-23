@@ -1,3 +1,4 @@
+import type { PropsWithChildren } from "react";
 import styled from "styled-components";
 
 const FooterLayoutComponent = styled.footer(
@@ -12,7 +13,7 @@ const FooterLayoutComponent = styled.footer(
   `
 );
 
-const FooterLayout = (props) => {
+const FooterLayout = (props: PropsWithChildren) => {
   return <FooterLayoutComponent>{props.children}</FooterLayoutComponent>;
 };
 

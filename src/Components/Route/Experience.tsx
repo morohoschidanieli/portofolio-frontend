@@ -1,9 +1,10 @@
 import Console from "../Terminal/Terminal";
 import ExperienceLayout from "../Layouts/ExperienceLayout";
 import PageHeading from "../PageHeading/PageHeading";
+import type { TerminalWindow } from "../../types";
 
 const Experience = () => {
-  const windowData = [
+  const windowData: TerminalWindow[] = [
     {
       title: "experience",
       data: [
@@ -20,7 +21,6 @@ const Experience = () => {
           command: ["ls"],
           commandType: "inline",
           isMain: true,
-          useColumns: false,
         },
         {
           path: "Presidio(front-end engineer)",
@@ -34,7 +34,6 @@ const Experience = () => {
           ],
           commandType: "list",
           isMain: false,
-          useColumns: false,
         },
         {
           path: "Endava(front-end dev)",
@@ -48,7 +47,6 @@ const Experience = () => {
           ],
           commandType: "list",
           isMain: false,
-          useColumns: false,
         },
         {
           path: "Evozon(front-end dev)",
@@ -60,7 +58,6 @@ const Experience = () => {
           ],
           commandType: "list",
           isMain: false,
-          useColumns: false,
         },
         {
           path: "Siemens(front-end dev intern)",
@@ -72,7 +69,6 @@ const Experience = () => {
           ],
           commandType: "list",
           isMain: false,
-          useColumns: false,
         },
       ],
     },

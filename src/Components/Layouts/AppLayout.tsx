@@ -1,6 +1,6 @@
-import styled from "styled-components";
-import { useContext } from "react";
-import { ThemeContext } from "styled-components";
+import styled, { useTheme } from "styled-components";
+import type { PropsWithChildren } from "react";
+import type { ThemeName } from "../../themes";
 
 const BaseLayout = styled.div(
   ({ theme }) => `
@@ -55,8 +55,13 @@ const ChangeTheme = styled.button(
 `
 );
 
-const AppLayout = (props) => {
-  const themeContext = useContext(ThemeContext);
+type AppLayoutProps = PropsWithChildren<{
+  currentTheme: ThemeName;
+  onSelectTheme: () => void;
+}>;
+
+const AppLayout = (props: AppLayoutProps) => {
+  const themeContext = useTheme();
 
   return (
     <BaseLayout>
