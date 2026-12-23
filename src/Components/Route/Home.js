@@ -132,8 +132,8 @@ const Home = () => {
   const aboutMeList = [
     { emoji: "☕", description: "fueled by coffee" },
     { emoji: "🌎", description: "based in RO, Cluj-Napoca" },
-    { emoji: "💼", description: "developer at Endava" },
-    { emoji: "📧", description: "morohoschidanieliosif@gmail.com" },
+    { emoji: "💼", description: "front-end engineer at Presidio" },
+    { emoji: "📧", description: "morohoschidanieli@icloud.com" },
   ];
   return (
     <HomeLayout>
@@ -145,7 +145,7 @@ const Home = () => {
           Hi, I'm <GradientName>Daniel</GradientName>
           <HandMoving>🤚</HandMoving>
         </H1>
-        <H2>I'm a developer.</H2>
+        <H2>I'm a front-end engineer.</H2>
         <InfoList>
           {aboutMeList.map((aboutMeElement, index) => (
             <InfoListElement key={index}>
