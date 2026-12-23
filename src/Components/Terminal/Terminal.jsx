@@ -2,7 +2,7 @@ import styled from "styled-components";
 import "./Terminal.css";
 import { useContext } from "react";
 import { ThemeContext } from "styled-components";
-import macOSDirectoryIcon from "../../assets/images/macos-directory.png";
+import macOSDirectoryIcon from "../../assets/images/macos-directory.png?w=72&format=webp";
 
 const Layout = styled.div(
   ({ theme }) => `
@@ -119,7 +119,7 @@ const Console = (props) => {
         <Button $color={buttonsColor.minimizeButtonColor} />
         <Button $color={buttonsColor.fullScreenButtonColor} />
         <WindowTitle>
-          <WindowIcon src={macOSDirectoryIcon} />
+          <WindowIcon src={macOSDirectoryIcon} alt="" />
           {props.windowData.title}
         </WindowTitle>
       </Navbar>

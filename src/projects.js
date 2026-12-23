@@ -21,9 +21,9 @@ import {
   faGlobe,
 } from "@fortawesome/free-solid-svg-icons";
 import { faChrome, faGithub } from "@fortawesome/free-brands-svg-icons";
-import dualIpInfoImage from "./assets/images/projects/dual-ip-info.webp";
-import smartHomeImage from "./assets/images/projects/smart-home-monitoring.webp";
-import colorAvatarImage from "./assets/images/projects/color-avatar.webp";
+import dualIpInfoImage from "./assets/images/projects/dual-ip-info.webp?w=400;800;1600&format=webp&quality=80&as=img";
+import smartHomeImage from "./assets/images/projects/smart-home-monitoring.webp?w=400;756&format=webp&quality=80&as=img";
+import colorAvatarImage from "./assets/images/projects/color-avatar.webp?w=400;800&format=webp&quality=80&as=img";
 
 export const githubProfileUrl =
   "https://github.com/morohoschidanieli?tab=repositories";

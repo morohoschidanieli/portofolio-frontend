@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { imagetools } from "vite-imagetools";
 import packageJson from "./package.json" with { type: "json" };
 
 // Set by the deploy workflow for the develop branch, published at /dev/
@@ -27,7 +28,8 @@ const htmlDetails = () => ({
 
 export default defineConfig({
   base: isDevelop ? "/dev/" : "/",
-  plugins: [react(), htmlDetails()],
+  // imagetools compresses and resizes the images imported with ?w=...&format=...
+  plugins: [react(), imagetools(), htmlDetails()],
   // Keeps the environment variable names used before Vite
   envPrefix: "REACT_APP_",
   server: { port: 3000 },

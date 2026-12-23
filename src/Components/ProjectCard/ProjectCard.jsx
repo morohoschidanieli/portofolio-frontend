@@ -93,8 +93,17 @@ const ProjectCard = ({ project }) => {
   return (
     <Card $isFeatured={project.isFeatured}>
       <ProjectImage
-        src={project.image}
+        src={project.image.src}
+        srcSet={project.image.srcset}
+        sizes={
+          project.isFeatured
+            ? "(max-width: 899px) 90vw, 780px"
+            : "(max-width: 899px) 90vw, 370px"
+        }
+        width={project.image.w}
+        height={project.image.h}
         alt={project.imageAlt}
+        loading={project.isFeatured ? "eager" : "lazy"}
         $isFeatured={project.isFeatured}
       />
       <H2>{project.title}</H2>

@@ -39,6 +39,16 @@ Changes pushed to `develop` are published at https://morohoschidanieliosif.site/
 
 When everything looks right, open a pull request from `develop` to `master`.
 
+## 🖼️ Images
+
+Images are compressed and resized during the build. Add the original file to `src/assets/images` and import it with the widths you need:
+
+```js
+import image from "./assets/images/projects/example.png?w=400;800;1600&format=webp&as=img";
+```
+
+`image` then holds `src`, `srcset`, `w` and `h` for the `<img>` tag.
+
 ## 🚢 Releases
 
 1. Update `version` in `package.json`.

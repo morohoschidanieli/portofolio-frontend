@@ -2,7 +2,7 @@ import styled, { keyframes } from "styled-components";
 import HomeLayout from "../Layouts/HomeLayout";
 import H1 from "../Headings/H1";
 import H2 from "../Headings/H2";
-import ReactSelfPhoto from "../../assets/images/selfphoto1.png";
+import ReactSelfPhoto from "../../assets/images/selfphoto1.png?w=340;500&format=webp&quality=85&as=img";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebookF } from "@fortawesome/free-brands-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
@@ -138,7 +138,12 @@ const Home = () => {
   return (
     <HomeLayout>
       <ImageContainer>
-        <Image src={ReactSelfPhoto} />
+        <Image
+          src={ReactSelfPhoto.src}
+          srcSet={ReactSelfPhoto.srcset}
+          sizes="340px"
+          alt="Daniel-Iosif Morohoschi"
+        />
       </ImageContainer>
       <InfoContainer>
         <H1>
