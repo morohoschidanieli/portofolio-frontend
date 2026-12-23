@@ -55,6 +55,9 @@ const base = {
 
 const light = {
   background: "#F8F8F8",
+  cardBackground: "#FFFFFF",
+  cardShadow: "0 0.25rem 1.25rem rgb(0 0 0 / 10%)",
+  tagBackground: "#EFEFEF",
   fontColor: "#202020",
   fontHoverColor: "#C9C9C9",
   footerFontColor: "#6A6A6A",
@@ -71,6 +74,9 @@ const light = {
 
 const dark = {
   background: "#202020",
+  cardBackground: "#2B2B2B",
+  cardShadow: "0 0.25rem 1.25rem rgb(0 0 0 / 35%)",
+  tagBackground: "#3A3A3A",
   fontColor: "#f8f8f8",
   fontHoverColor: "#C9C9C9",
   footerFontColor: "#BDBDBD",
