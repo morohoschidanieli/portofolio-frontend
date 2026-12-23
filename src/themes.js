@@ -84,4 +84,4 @@ const dark = {
   changeThemeIcon: "🌕",
 };
 
-module.exports = { base, light, dark };
+export { base, light, dark };
