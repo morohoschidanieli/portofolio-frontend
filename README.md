@@ -36,8 +36,7 @@ You can view my portfolio website here: https://morohoschidanieliosif.site/
 ## 🚢 Releases
 
 1. Update `version` in `package.json`.
-2. Add a section with the same version at the top of [CHANGELOG.md](CHANGELOG.md).
-3. Merge to `master`. The website is deployed, then the GitHub release is created from the changelog.
+2. Merge to `master`. The website is deployed, then the GitHub release is created, with notes generated from the merged pull requests.
 
 If the version did not change, the website is deployed without a new release.
 
