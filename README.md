@@ -33,6 +33,12 @@ You can view my portfolio website here: https://morohoschidanieliosif.site/
 
 **Exposed To:** vue, angular, java, javaserver pages, python, ruby on rails
 
+## 🧪 Develop environment
+
+Changes pushed to `develop` are published at https://morohoschidanieliosif.site/dev/, marked with a DEV badge and hidden from search engines. The live website is not affected.
+
+When everything looks right, open a pull request from `develop` to `master`.
+
 ## 🚢 Releases
 
 1. Update `version` in `package.json`.
