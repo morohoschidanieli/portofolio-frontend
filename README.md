@@ -4,11 +4,11 @@ Welcome to my portfolio page! This repository contains the source code for my pe
 
 ## 👨‍💻 About Me
 
-Hello, I'm Daniel-Iosif Morohoschi, and I'm a passionate web developer. With 2 years of industry experience, I have worked with various technologies and frameworks to create innovative web solutions.
+Hello, I'm Daniel-Iosif Morohoschi, and I'm a front-end engineer. With commercial experience since 2021, I have worked with various technologies and frameworks to create innovative web solutions.
 
 ## 🔗 View Website
 
-You can view my portfolio website here: https://danieliosifmorohoschi.me/
+You can view my portfolio website here: https://morohoschidanieliosif.site/
 
 ## 📸 Screenshots
 
@@ -23,26 +23,16 @@ You can view my portfolio website here: https://danieliosifmorohoschi.me/
 
 ## 🔧 Skills
 
-- javascript
-- typescript
-- react js
-- html5
-- css3
-- git
-- sass
-- bootstrap
-- material ui
-- tailwind css
-- json-web-token
-- jquery
-- java
-- nodejs
-- mysql
-- mongodb
-- javaserver pages
-- figma
-- firebase
+**Front-end:** typescript, javascript, react js, next.js, react query, redux toolkit, rtk query, zustand, material ui, tailwind css, shadcn/ui, chakra ui, styled-components, next-intl, html5, css3, sass, bootstrap, jquery, accessibility (wcag)
+
+**Back-end & Databases:** nodejs, express, prisma, json-web-token, postgresql, mysql, mongodb, firebase, redis
+
+**Tools:** git, jest, react testing library, postman, burp suite, elasticsearch, prismic, fastly, azure, figma, jira
+
+**AI Tools:** claude code, cursor, github copilot, gemini cli
+
+**Exposed To:** vue, angular, java, javaserver pages, python, ruby on rails
 
 ## 🌐 Contact
 
-If you'd like to get in touch with me or discuss potential collaborations, you can reach me at morohoschidanieliosif@gmail.com or using my website.
+If you'd like to get in touch with me or discuss potential collaborations, you can reach me at morohoschidaniel.dev@icloud.com or using my website.
