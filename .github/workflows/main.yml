@@ -40,6 +40,9 @@ jobs:
           ls -l   
           npm ls
 
+      - name: Run tests
+        run: npm test
+
       - name: Build
         run: npm run-script build
 
