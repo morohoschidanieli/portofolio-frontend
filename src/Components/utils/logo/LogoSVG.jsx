@@ -1,6 +1,7 @@
 const LogoSVG = (props) => {
   return (
     <svg
+      aria-hidden="true"
       version="1.1"
       id="Layer_1"
       x="0px"

@@ -148,13 +148,13 @@ const Home = () => {
       <InfoContainer>
         <H1>
           Hi, I'm <GradientName>Daniel</GradientName>
-          <HandMoving>🤚</HandMoving>
+          <HandMoving aria-hidden="true">🤚</HandMoving>
         </H1>
         <H2>I'm a front-end engineer.</H2>
         <InfoList>
           {aboutMeList.map((aboutMeElement, index) => (
             <InfoListElement key={index}>
-              <InfoListEmoji>{aboutMeElement.emoji}</InfoListEmoji>
+              <InfoListEmoji aria-hidden="true">{aboutMeElement.emoji}</InfoListEmoji>
               {aboutMeElement.description}
             </InfoListElement>
           ))}
@@ -163,18 +163,24 @@ const Home = () => {
           <ContactLink
             target="_blank"
             href="https://www.facebook.com/moro.danniel/"
+            rel="noreferrer"
+            aria-label="Facebook"
           >
             <FontAwesomeIcon icon={faFacebookF} />
           </ContactLink>
           <ContactLink
             target="_blank"
             href="https://github.com/morohoschidanieli"
+            rel="noreferrer"
+            aria-label="GitHub"
           >
             <FontAwesomeIcon icon={faGithub} />
           </ContactLink>
           <ContactLink
             target="_blank"
             href="https://www.linkedin.com/in/morohoschidi/"
+            rel="noreferrer"
+            aria-label="LinkedIn"
           >
             <FontAwesomeIcon icon={faLinkedinIn} />
           </ContactLink>

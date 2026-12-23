@@ -29,3 +29,17 @@ html[data-environment="develop"]::after {
   font: 700 12px/1.4 sans-serif;
   pointer-events: none;
 }
+
+:focus-visible {
+  outline: 3px solid #8b5cf6;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

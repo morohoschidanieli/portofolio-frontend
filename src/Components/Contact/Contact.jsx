@@ -1,10 +1,11 @@
 import styled from "styled-components";
 import { faCommentDots } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
 import { useClickOutside } from "../../hooks/useClickOutside";
+import { useEscapeKey } from "../../hooks/useEscapeKey";
 import { useTouchMoveOutside } from "../../hooks/useTouchMoveOutside";
 
 const ContactLayout = styled.div(
@@ -41,7 +42,7 @@ const ContactButtonWrapper = styled.div(
     justify-content:end`
 );
 
-const ContactButton = styled.div(
+const ContactButton = styled.button(
   ({ theme }) => `
   
   display:flex;
@@ -49,6 +50,8 @@ const ContactButton = styled.div(
   align-items:center;
   height:60px;
   width:60px;
+  padding:0;
+  border:none;
   border-radius:50%;
   cursor:pointer;
   border-image-source:${theme.gradientColor};
@@ -138,7 +141,7 @@ const SubmitButton = styled.button(
 const ErrorMessage = styled.div(
   ({ theme }) => `
   font-size:14px;
-  color:red;`
+  color:#ff8a8a;`
 );
 
 const SuccessMessageRequest = styled.div(
@@ -152,7 +155,7 @@ const ErrorMessageRequest = styled.div(
   ({ theme }) => `
   width: 100%;
   margin:6px 0;
-  color:red;
+  color:#ff8a8a;
   `
 );
 
@@ -172,12 +175,12 @@ const initialFormData = {
   content: {
     value: "",
     isValid: undefined,
-    regex: /^\s*$/g,
+    regex: /\S/,
     errorMessage: "Message is required",
   },
 };
 
-const Contact = ({ show, onClickOutside }) => {
+const Contact = () => {
   const [showContactForm, setShowContactForm] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState({
@@ -187,8 +190,18 @@ const Contact = ({ show, onClickOutside }) => {
   });
   const [formData, setFormData] = useState(initialFormData);
   const clickRef = useRef();
+  const nameInputRef = useRef(null);
+  const contactButtonRef = useRef(null);
   useClickOutside(clickRef, () => hideContactForm());
   useTouchMoveOutside(clickRef, () => hideContactForm());
+  useEscapeKey(showContactForm, () => {
+    hideContactForm();
+    contactButtonRef.current?.focus();
+  });
+
+  useEffect(() => {
+    if (showContactForm) nameInputRef.current?.focus();
+  }, [showContactForm]);
 
   const showContactFormHandler = () => {
     setShowContactForm(!showContactForm);
@@ -256,26 +269,30 @@ const Contact = ({ show, onClickOutside }) => {
   };
 
   return (
-    <ContactLayout ref={clickRef} title="Contact">
+    <ContactLayout ref={clickRef} as="section" aria-label="Contact">
       <ContactWrapper>
         {showContactForm && (
           <motion.div
             animate={showContactForm ? "open" : "closed"}
             variants={variants}
           >
-            <ContactForm autoComplete="false">
+            <ContactForm id="contact-form">
               <ContactFormTitle>contact me</ContactFormTitle>
               <form onSubmit={(e) => submitFormHandler(e)}>
                 <FormControl>
                   <Label htmlFor="name">Name</Label>
                   <Input
                     onChange={(e) => onChangeInputHandler(e)}
+                    ref={nameInputRef}
                     id="name"
                     placeholder="Name"
                     name="name"
                     type="text"
                     value={formData.name.value}
-                    autoComplete="false"
+                    required
+                    aria-invalid={formData.name.isValid === false}
+                    aria-describedby="name-error"
+                    autoComplete="name"
                     disabled={isLoading}
                   />
 
@@ -284,7 +301,9 @@ const Contact = ({ show, onClickOutside }) => {
                   ) : formData.name.isValid ? (
                     ""
                   ) : (
-                    <ErrorMessage>{formData.name.errorMessage}</ErrorMessage>
+                    <ErrorMessage id="name-error" role="alert">
+                      {formData.name.errorMessage}
+                    </ErrorMessage>
                   )}
                 </FormControl>
                 <FormControl>
@@ -296,7 +315,10 @@ const Contact = ({ show, onClickOutside }) => {
                     name="email"
                     type="email"
                     value={formData.email.value}
-                    autoComplete="false"
+                    required
+                    aria-invalid={formData.email.isValid === false}
+                    aria-describedby="email-error"
+                    autoComplete="email"
                     disabled={isLoading}
                   />
                   {formData.email.isValid === undefined ? (
@@ -304,7 +326,9 @@ const Contact = ({ show, onClickOutside }) => {
                   ) : formData.email.isValid ? (
                     ""
                   ) : (
-                    <ErrorMessage>{formData.email.errorMessage}</ErrorMessage>
+                    <ErrorMessage id="email-error" role="alert">
+                      {formData.email.errorMessage}
+                    </ErrorMessage>
                   )}
                 </FormControl>
                 <FormControl>
@@ -315,14 +339,19 @@ const Contact = ({ show, onClickOutside }) => {
                     placeholder="Your message"
                     name="content"
                     value={formData.content.value}
+                    required
+                    aria-invalid={formData.content.isValid === false}
+                    aria-describedby="content-error"
                     disabled={isLoading}
                   />
-                  {formData.content.phone === undefined ? (
+                  {formData.content.isValid === undefined ? (
                     ""
-                  ) : formData.content.phone ? (
+                  ) : formData.content.isValid ? (
                     ""
                   ) : (
-                    <ErrorMessage>{formData.content.errorMessage}</ErrorMessage>
+                    <ErrorMessage id="content-error" role="alert">
+                      {formData.content.errorMessage}
+                    </ErrorMessage>
                   )}
                 </FormControl>
                 <SubmitButton
@@ -338,11 +367,11 @@ const Contact = ({ show, onClickOutside }) => {
                 <br />
                 {error.show ? (
                   error.type === "success" ? (
-                    <SuccessMessageRequest>
+                    <SuccessMessageRequest role="status">
                       {error.message}
                     </SuccessMessageRequest>
                   ) : (
-                    <ErrorMessageRequest>{error.message}</ErrorMessageRequest>
+                    <ErrorMessageRequest role="alert">{error.message}</ErrorMessageRequest>
                   )
                 ) : (
                   ""
@@ -360,7 +389,15 @@ const Contact = ({ show, onClickOutside }) => {
                 : { rotate: 360, scale: 1 }
             }
           >
-            <ContactButton onClick={() => showContactFormHandler()}>
+            <ContactButton
+              ref={contactButtonRef}
+              type="button"
+              title="Contact"
+              aria-label={showContactForm ? "Close contact form" : "Contact me"}
+              aria-expanded={showContactForm}
+              aria-controls={showContactForm ? "contact-form" : undefined}
+              onClick={() => showContactFormHandler()}
+            >
               <ContactButtonIcon icon={faCommentDots} />
             </ContactButton>
           </motion.div>

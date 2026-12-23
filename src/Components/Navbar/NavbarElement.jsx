@@ -70,7 +70,7 @@ const NavbarElement = (props) => {
           {props.navbarLink.title}
         </NavbarElementLink>
       ) : (
-        <NavbarElementLogo to={props.navbarLink.path}>
+        <NavbarElementLogo to={props.navbarLink.path} aria-label="Home">
           <LogoSVG
             color={themeContext.fontColor}
             width={themeContext.logoSize}

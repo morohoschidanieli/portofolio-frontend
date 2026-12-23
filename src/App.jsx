@@ -9,6 +9,7 @@ import Portfolio from "./Components/Route/Portfolio";
 import Navbar from "./Components/Navbar/Navbar";
 import Footer from "./Components/Footer/Footer";
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { HashRouter } from "react-router-dom";
 import Contact from "./Components/Contact/Contact";
 
@@ -37,7 +38,10 @@ const App = () => {
 
   return (
     <ThemeProvider theme={theme}>
-      <AppLayout onSelectTheme={selectThemeHandler}>
+      <AppLayout
+          currentTheme={currentTheme}
+          onSelectTheme={selectThemeHandler}
+        >
         <HashRouter>
           <Navbar />
           <Routes>
@@ -50,7 +54,9 @@ const App = () => {
           </Routes>
         </HashRouter>
         <Footer />
-        <Contact onClickOutside={() => alert("click outside")} />
+        <MotionConfig reducedMotion="user">
+          <Contact />
+        </MotionConfig>
       </AppLayout>
     </ThemeProvider>
   );

@@ -3,7 +3,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const LoadingSpinner = () => {
   return (
-    <FontAwesomeIcon className="fa-spin" icon={faSpinner}></FontAwesomeIcon>
+    <FontAwesomeIcon
+      className="fa-spin"
+      icon={faSpinner}
+      role="img"
+      aria-label="Sending"
+    />
   );
 };
 
