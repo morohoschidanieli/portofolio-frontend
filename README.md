@@ -33,6 +33,14 @@ You can view my portfolio website here: https://morohoschidanieliosif.site/
 
 **Exposed To:** vue, angular, java, javaserver pages, python, ruby on rails
 
+## 🚢 Releases
+
+1. Update `version` in `package.json`.
+2. Add a section with the same version at the top of [CHANGELOG.md](CHANGELOG.md).
+3. Merge to `master`. The website is deployed, then the GitHub release is created from the changelog.
+
+If the version did not change, the website is deployed without a new release.
+
 ## 🌐 Contact
 
 If you'd like to get in touch with me or discuss potential collaborations, you can reach me at morohoschidaniel.dev@icloud.com or using my website.
