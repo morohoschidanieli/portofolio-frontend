@@ -3,7 +3,6 @@ import { faCommentDots } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import axios from "axios";
 import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
 import { useClickOutside } from "../../hooks/useClickOutside";
 import { useTouchMoveOutside } from "../../hooks/useTouchMoveOutside";
@@ -203,12 +202,23 @@ const Contact = ({ show, onClickOutside }) => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await axios.post(import.meta.env.REACT_APP_CONTACT_SERVER_LINK, {
-        name: formData.name.value,
-        email: formData.email.value,
-        content: formData.content.value,
-      });
-      setIsLoading(false);
+      const response = await fetch(
+        import.meta.env.REACT_APP_CONTACT_SERVER_LINK,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: formData.name.value,
+            email: formData.email.value,
+            content: formData.content.value,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
       setError({
         message: "Message sent successfully!",
         show: true,
@@ -221,6 +231,8 @@ const Contact = ({ show, onClickOutside }) => {
         show: true,
         type: "error",
       });
+    } finally {
+      setIsLoading(false);
     }
   };
 
