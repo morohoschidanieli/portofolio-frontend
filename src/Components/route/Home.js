@@ -133,7 +133,7 @@ const Home = () => {
     { emoji: "☕", description: "fueled by coffee" },
     { emoji: "🌎", description: "based in RO, Cluj-Napoca" },
     { emoji: "💼", description: "front-end engineer at Presidio" },
-    { emoji: "📧", description: "morohoschidanieli@icloud.com" },
+    { emoji: "📧", description: "morohoschidaniel.dev@icloud.com" },
   ];
   return (
     <HomeLayout>

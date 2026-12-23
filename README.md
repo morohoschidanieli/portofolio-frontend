@@ -35,4 +35,4 @@ You can view my portfolio website here: https://morohoschidanieliosif.site/
 
 ## 🌐 Contact
 
-If you'd like to get in touch with me or discuss potential collaborations, you can reach me at morohoschidanieli@icloud.com or using my website.
+If you'd like to get in touch with me or discuss potential collaborations, you can reach me at morohoschidaniel.dev@icloud.com or using my website.
