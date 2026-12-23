@@ -55,8 +55,8 @@ const NavbarLinks = [
     order: { desktop: "4", mobile: "3" },
   },
   {
-    title: "portofolio",
-    path: "/portofolio",
+    title: "portfolio",
+    path: "/portfolio",
     type: "link",
     order: { desktop: "5", mobile: "4" },
   },

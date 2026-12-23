@@ -5,7 +5,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Home from "./Components/Route/Home";
 import AboutMe from "./Components/Route/AboutMe";
 import Experience from "./Components/Route/Experience";
-import Portofolio from "./Components/Route/Portofolio";
+import Portfolio from "./Components/Route/Portfolio";
 import Navbar from "./Components/Navbar/Navbar";
 import Footer from "./Components/Footer/Footer";
 import { useState } from "react";
@@ -44,7 +44,8 @@ const App = () => {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<AboutMe />} />
             <Route path="/experience" element={<Experience />} />
-            <Route path="/portofolio" element={<Portofolio />} />
+            <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/portofolio" element={<Navigate to="/portfolio" replace />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </HashRouter>
