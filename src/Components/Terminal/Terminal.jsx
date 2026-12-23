@@ -99,12 +99,12 @@ const ListCommand = styled.div(
 );
 
 const Button = styled.div(
-  ({ theme, color }) => `
+  ({ theme, $color }) => `
     height:${theme.console.button.height};
     width:${theme.console.button.height};
     margin-left:${theme.console.button.marginLeft};
     border-radius:50%;
-    background-color:${color};
+    background-color:${$color};
     `
 );
 
@@ -115,9 +115,9 @@ const Console = (props) => {
   return (
     <Layout>
       <Navbar>
-        <Button color={buttonsColor.closeButtonColor} />
-        <Button color={buttonsColor.minimizeButtonColor} />
-        <Button color={buttonsColor.fullScreenButtonColor} />
+        <Button $color={buttonsColor.closeButtonColor} />
+        <Button $color={buttonsColor.minimizeButtonColor} />
+        <Button $color={buttonsColor.fullScreenButtonColor} />
         <WindowTitle>
           <WindowIcon src={macOSDirectoryIcon} />
           {props.windowData.title}

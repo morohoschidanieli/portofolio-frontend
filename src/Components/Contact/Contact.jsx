@@ -203,7 +203,7 @@ const Contact = ({ show, onClickOutside }) => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await axios.post(process.env.REACT_APP_CONTACT_SERVER_LINK, {
+      await axios.post(import.meta.env.REACT_APP_CONTACT_SERVER_LINK, {
         name: formData.name.value,
         email: formData.email.value,
         content: formData.content.value,

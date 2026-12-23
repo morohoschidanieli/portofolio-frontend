@@ -18,7 +18,7 @@ const Footer = () => {
   useEffect(() => {
     const fetchViewsData = async () => {
       try {
-        const response = await fetch(process.env.REACT_APP_VIEWS_SERVER_LINK);
+        const response = await fetch(import.meta.env.REACT_APP_VIEWS_SERVER_LINK);
         const json = await response.json();
         setViewsCounter(json.views);
       } catch (error) {

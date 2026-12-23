@@ -5,8 +5,8 @@ import { useContext } from "react";
 import { ThemeContext } from "styled-components";
 
 const NavbarElementItem = styled.li(
-  ({ theme, order }) => `
-  order:${order.desktop};
+  ({ theme, $order }) => `
+  order:${$order.desktop};
   text-transform: lowercase;
   border-image-slice: 1;
   cursor: pointer;
@@ -15,7 +15,7 @@ const NavbarElementItem = styled.li(
     display: flex;
     justify-content: center;
     align-items: center;
-    order:${order.mobile};
+    order:${$order.mobile};
     height:60px;
   }
 `
@@ -60,7 +60,7 @@ const NavbarElement = (props) => {
   };
 
   return (
-    <NavbarElementItem order={props.navbarLink.order}>
+    <NavbarElementItem $order={props.navbarLink.order}>
       {props.navbarLink.type === "link" ? (
         <NavbarElementLink
           className={(navData) => (navData.isActive ? "active" : "")}

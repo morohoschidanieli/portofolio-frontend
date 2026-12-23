@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
 const NavbarLayoutComponent = styled.ul(
-  ({ theme, showNavbar }) => `
+  ({ theme, $showNavbar }) => `
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -24,7 +24,7 @@ const NavbarLayoutComponent = styled.ul(
     width:100vw;
     z-index:11111;    
     transition:1s;
-    transform:${showNavbar ? "none" : "translateY(-100vh)"};
+    transform:${$showNavbar ? "none" : "translateY(-100vh)"};
   }
 `
 );
@@ -51,7 +51,7 @@ const NavbarLayout = (props) => {
   };
 
   return (
-    <NavbarLayoutComponent showNavbar={props.showNavbar}>
+    <NavbarLayoutComponent $showNavbar={props.showNavbar}>
       <CloseNavbar onClick={toggleNavbar} icon={faXmark} />
       {props.children}
     </NavbarLayoutComponent>
