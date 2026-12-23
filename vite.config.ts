@@ -1,4 +1,5 @@
-import { defineConfig, type Plugin } from "vite";
+import type { Plugin } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { imagetools } from "vite-imagetools";
 import packageJson from "./package.json" with { type: "json" };
@@ -34,4 +35,8 @@ export default defineConfig({
   envPrefix: "REACT_APP_",
   server: { port: 3000 },
   build: { outDir: "build" },
+  test: {
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.ts",
+  },
 });

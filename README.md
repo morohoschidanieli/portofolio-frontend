@@ -33,7 +33,17 @@ You can view my portfolio website here: https://morohoschidanieliosif.site/
 
 **Exposed To:** vue, angular, java, javaserver pages, python, ruby on rails
 
-## 🧪 Develop environment
+## ✅ Tests
+
+```bash
+npm test             # runs all tests once
+npm run test:watch   # runs them again after each change
+npm run typecheck    # checks the types
+```
+
+They also run on GitHub for each pull request to `develop` or `master`.
+
+## 🚧 Develop environment
 
 Changes pushed to `develop` are published at https://morohoschidanieliosif.site/dev/, marked with a DEV badge and hidden from search engines. The live website is not affected.
 
